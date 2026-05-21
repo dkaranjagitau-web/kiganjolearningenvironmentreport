@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Kiganjo Campus | Online Learning Environment Survey (Group 8)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f1f5f9;
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            padding: 2rem 1rem;
+        }
+
+        .form-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 32px;
+            box-shadow: 0 25px 40px -12px rgba(0,0,0,0.25);
+            overflow: hidden;
+            padding: 2rem 2rem 2.5rem;
+        }
+
+        h1 {
+            font-size: 1.9rem;
+            color: #0c4a6e;
+            border-left: 5px solid #2c7da0;
+            padding-left: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .subhead {
+            color: #334155;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .consent-card {
+            background: #f0f9ff;
+            border-left: 5px solid #0284c7;
+            padding: 1rem 1.5rem;
+            border-radius: 20px;
+            margin: 1rem 0 1.5rem 0;
+            font-size: 0.9rem;
+        }
+
+        .section {
+            margin: 2rem 0 2rem;
+        }
+
+        .section-title {
+            background: #e6f0fa;
+            padding: 0.4rem 1.2rem;
+            border-radius: 40px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #075985;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        .info-grid {
+            background: #f8fafc;
+            border-radius: 24px;
+            padding: 1.2rem 1.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .info-field {
+            flex: 1;
+        }
+
+        .info-field label {
+            font-weight: 700;
+            display: block;
+            margin-bottom: 0.4rem;
+        }
+
+        input, select, textarea {
+            font-family: inherit;
+            border: 1px solid #cbd5e1;
+            border-radius: 16px;
+            padding: 0.6rem 1rem;
+            width: 100%;
+            font-size: 0.95rem;
+            transition: 0.2s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #2c7da0;
+            box-shadow: 0 0 0 3px rgba(44,125,160,0.2);
+        }
+
+        .year-options {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-top: 0.3rem;
+        }
+
+        .year-options label {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-weight: normal;
+        }
+
+        .question-row {
+            border-bottom: 1px solid #e2e8f0;
+            padding: 0.8rem 0;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .question-text {
+            font-weight: 500;
+            flex: 3;
+            padding-right: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .radio-group label {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-weight: normal;
+            cursor: pointer;
+        }
+
+        .open-question {
+            margin: 1.5rem 0;
+        }
+
+        .open-question label {
+            font-weight: 700;
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #0c4a6e;
+        }
+
+        .action-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 2rem 0 1rem;
+            justify-content: center;
+        }
+
+        button {
+            background: #2c7da0;
+            color: white;
+            border: none;
+            padding: 0.8rem 1.6rem;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.95rem;
+        }
+
+        button.secondary {
+            background: #475569;
+        }
+
+        button:hover {
+            background: #1f5e7a;
+            transform: scale(1.02);
+        }
+
+        .response-summary {
+            background: #f1f5f9;
+            border-radius: 20px;
+            padding: 1rem;
+            margin-top: 2rem;
+            font-family: monospace;
+            font-size: 0.8rem;
+            white-space: pre-wrap;
+            word-break: break-word;
+            display: none;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 0.75rem;
+            color: #5b6e8c;
+            margin-top: 2rem;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 1.2rem;
+        }
+
+        @media (max-width: 700px) {
+            .form-container {
+                padding: 1.5rem;
+            }
+            .question-row {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .radio-group {
+                margin-top: 0.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="form-container">
+    <h1>📋 KIGANJO CAMPUS<br>LEARNING ENVIRONMENT SURVEY</h1>
+    <div class="subhead">Group 8 – Academic Research | Confidential & Voluntary</div>
+
+    <div class="consent-card">
+        <strong>📌 Consent Statement</strong><br>
+        I understand that my participation is voluntary, responses are confidential, and I may stop at any time. By completing this form, I give my consent.
+    </div>
+
+    <form id="surveyForm">
+        <!-- Section A -->
+        <div class="section">
+            <div class="section-title">📌 Section A: General Information</div>
+            <div class="info-grid">
+                <div class="info-field">
+                    <label>1. Department</label>
+                    <input type="text" name="department" placeholder="e.g., Business, IT, Education" required>
+                </div>
+                <div class="info-field">
+                    <label>2. Year of study</label>
+                    <div class="year-options">
+                        <label><input type="radio" name="year" value="1st" required> 1st</label>
+                        <label><input type="radio" name="year" value="2nd"> 2nd</label>
+                        <label><input type="radio" name="year" value="3rd"> 3rd</label>
+                        <label><input type="radio" name="year" value="4th"> 4th</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section B: 15 Yes/No questions -->
+        <div class="section">
+            <div class="section-title">✅ Section B: Yes / No (1–15)</div>
+            <div id="yesNoQuestions"></div>
+        </div>
+
+        <!-- Section C: Open-ended (16-20) -->
+        <div class="section">
+            <div class="section-title">📝 Section C: Open-Ended (16–20)</div>
+
+            <div class="open-question">
+                <label>16. What do you like most about the learning environment at Kiganjo Campus?</label>
+                <textarea name="q16" rows="3" placeholder="Your answer..."></textarea>
+            </div>
+            <div class="open-question">
+                <label>17. What are the main problems you have experienced with the learning environment (e.g., library, water, internet, hygiene)?</label>
+                <textarea name="q17" rows="3" placeholder="Your answer..."></textarea>
+            </div>
+            <div class="open-question">
+                <label>18. In your opinion, what should be done to improve library resources and internet/Wi-Fi services?</label>
+                <textarea name="q18" rows="3" placeholder="Your answer..."></textarea>
+            </div>
+            <div class="open-question">
+                <label>19. What changes would you suggest to improve environmental hygiene and safety (including issues like snakes, drainage, and waste disposal)?</label>
+                <textarea name="q19" rows="3" placeholder="Your answer..."></textarea>
+            </div>
+            <div class="open-question">
+                <label>20. Please give any additional comments or recommendations on how Kiganjo Campus can improve the overall learning environment.</label>
+                <textarea name="q20" rows="3" placeholder="Your answer..."></textarea>
+            </div>
+        </div>
+
+        <div class="action-buttons">
+            <button type="button" id="submitBtn">📎 Submit & Copy Responses</button>
+            <button type="button" id="resetBtn" class="secondary">⟳ Reset Form</button>
+        </div>
+    </form>
+
+    <div id="responseOutput" class="response-summary"></div>
+    <footer>✅ Your feedback is anonymous and helps improve Kiganjo Campus. You may copy the responses and save them locally.</footer>
+</div>
+
+<script>
+    // Define 15 Yes/No questions exactly as in the original PDF
+    const questions = [
+        "Do you feel that your classrooms are spacious enough for the number of students who use them?",
+        "Are the classrooms adequately ventilated (enough windows and fresh air)?",
+        "Is the lighting in the classrooms sufficient for you to read and write comfortably?",
+        "Is electricity usually available during class hours?",
+        "Are there enough books and learning materials in the library to support your studies?",
+        "Is the internet/Wi-Fi connection on campus reliable for academic use?",
+        "Do you have access to clean and safe water on campus throughout the day?",
+        "Are the toilets and sanitation facilities generally clean and usable?",
+        "Is the general environmental hygiene on campus (classrooms, hostels, pathways) satisfactory?",
+        "Have you ever seen or heard of snakes within the campus environment?",
+        "Is the grass and vegetation around the campus compound regularly cut and maintained?",
+        "Are the drainage systems and water pipes on campus in good condition (no frequent leaks or blockages)?",
+        "Are you satisfied with the quality of food provided by the campus food services?",
+        "Do you feel that the cooks and food service staff are well supervised in their work?",
+        "Overall, do you feel that Kiganjo Campus provides a conducive environment for learning?"
+    ];
+
+    // Dynamically build the Yes/No section
+    const container = document.getElementById("yesNoQuestions");
+    questions.forEach((q, idx) => {
+        const qNum = idx + 1;
+        const div = document.createElement("div");
+        div.className = "question-row";
+        div.innerHTML = `
+            <div class="question-text">${qNum}. ${q}</div>
+            <div class="radio-group">
+                <label><input type="radio" name="q${qNum}" value="YES" required> YES</label>
+                <label><input type="radio" name="q${qNum}" value="NO"> NO</label>
+            </div>
+        `;
+        container.appendChild(div);
+    });
+
+    // Helper to collect all answers
+    function collectResponses() {
+        const data = {
+            timestamp: new Date().toLocaleString(),
+            department: document.querySelector('input[name="department"]').value.trim(),
+            year: document.querySelector('input[name="year"]:checked')?.value || "",
+            sectionB: {},
+            sectionC: {}
+        };
+
+        // Yes/No questions
+        for (let i = 1; i <= 15; i++) {
+            const selected = document.querySelector(`input[name="q${i}"]:checked`);
+            data.sectionB[`Q${i}`] = selected ? selected.value : "Not answered";
+        }
+
+        // Open-ended questions 16-20
+        const openFields = ['q16', 'q17', 'q18', 'q19', 'q20'];
+        openFields.forEach((field, idx) => {
+            const value = document.querySelector(`textarea[name="${field}"]`)?.value || "";
+            data.sectionC[`Q${16+idx}`] = value;
+        });
+
+        return data;
+    }
+
+    // Validate required fields: department, year, and all yes/no questions
+    function validateForm() {
+        const dept = document.querySelector('input[name="department"]').value.trim();
+        if (dept === "") {
+            alert("Please enter your Department.");
+            return false;
+        }
+        const yearChecked = document.querySelector('input[name="year"]:checked');
+        if (!yearChecked) {
+            alert("Please select your Year of study.");
+            return false;
+        }
+        for (let i = 1; i <= 15; i++) {
+            const selected = document.querySelector(`input[name="q${i}"]:checked`);
+            if (!selected) {
+                alert(`Please answer question ${i} (Yes/No).`);
+                return false;
+            }
+        }
+        return true;
+    }
+
+    // Submit handler
+    document.getElementById("submitBtn").addEventListener("click", () => {
+        if (!validateForm()) return;
+
+        const responseData = collectResponses();
+        const prettyJson = JSON.stringify(responseData, null, 2);
+        const outputDiv = document.getElementById("responseOutput");
+        outputDiv.style.display = "block";
+        outputDiv.innerHTML = `<strong>✅ Responses captured (copy & keep):</strong><br><pre>${prettyJson}</pre><br>
+        <button id="copyJsonBtn" style="background:#2c7da0; margin-top:8px;">📋 Copy to Clipboard</button>`;
+        
+        const copyBtn = document.getElementById("copyJsonBtn");
+        copyBtn.addEventListener("click", () => {
+            navigator.clipboard.writeText(prettyJson).then(() => {
+                alert("Responses copied to clipboard! You can paste them into a document or email.");
+            }).catch(() => {
+                alert("Could not copy automatically, but you can manually select the text.");
+            });
+        });
+
+        outputDiv.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+
+    // Reset form
+    document.getElementById("resetBtn").addEventListener("click", () => {
+        if (confirm("Clear all answers? This cannot be undone.")) {
+            document.getElementById("surveyForm").reset();
+            document.getElementById("responseOutput").style.display = "none";
+        }
+    });
+</script>
+</body>
+</html>
